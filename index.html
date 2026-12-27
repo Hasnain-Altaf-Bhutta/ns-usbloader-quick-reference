@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NS USBloader Quick Reference – Requirements, Setup and Error Fixes</title>
+<meta name="description" content="A one-page NS USBloader quick reference: what it does, system requirements, setup on Windows, macOS and Linux, and a table of common errors with fixes.">
+<style>
+  :root {
+    --bg: #F4EDEB;
+    --card: #FFFFFF;
+    --text: #2B2222;
+    --muted: #6D5E5E;
+    --accent: #D7263D;
+    --accent-dark: #A61B2E;
+    --soft: #FBE3E6;
+    --border: #E6D6D4;
+    --h1-size: 38px;
+    --h2-size: 25px;
+    --h3-size: 19px;
+    --body-size: 17px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif;
+    font-size: var(--body-size);
+    line-height: 1.7;
+  }
+  .top {
+    background: var(--accent);
+    color: #fff;
+    padding: 44px 20px 40px;
+    text-align: center;
+  }
+  .top h1 { font-size: var(--h1-size); line-height: 1.2; margin: 0 0 10px; }
+  .top p { margin: 0; font-size: 18px; opacity: 0.95; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 56px; }
+  h2 { font-size: var(--h2-size); margin: 34px 0 12px; }
+  h3 { font-size: var(--h3-size); margin: 18px 0 6px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 16px 0;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .grid .card { margin: 0; }
+  a { color: var(--accent-dark); font-weight: 600; }
+  code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 16px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--soft); }
+  .note {
+    border-left: 5px solid var(--accent);
+    background: var(--soft);
+    padding: 14px 18px;
+    border-radius: 8px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 10px 20px 40px; }
+  @media (max-width: 700px) {
+    :root { --h1-size: 29px; --h2-size: 22px; --h3-size: 18px; --body-size: 16px; }
+    .grid { grid-template-columns: 1fr; }
+    h2, h3, p { text-align: center; }
+    .wrap { padding: 24px 14px 44px; }
+    table { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>NS USBloader Quick Reference</h1>
+  <p>Requirements, setup and error fixes on one page</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <p><strong>NS USBloader</strong> is a free, open-source desktop app for Windows, macOS and Linux. It sends files from your computer to installer apps on a Nintendo Switch – Awoo Installer and Goldleaf – over USB or your local network. It can also inject RCM payloads and split or merge large files, which helps because FAT32 microSD cards can't store single files bigger than 4 GB.</p>
+    <p>This page is a short cheat sheet. For full walkthroughs with screenshots, see the <a href="https://nsusbloader.com/">ns usbloader setup guide</a>.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td>Computer</td><td>Windows, macOS or Linux</td></tr>
+    <tr><td>Java</td><td>JRE or JDK 8u60 or newer</td></tr>
+    <tr><td>Cable</td><td>A USB-C <strong>data</strong> cable (not charge-only)</td></tr>
+    <tr><td>On the Switch</td><td>Awoo Installer or Goldleaf, opened in USB or network mode</td></tr>
+  </table>
+
+  <h2>Setup by operating system</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Windows</h3>
+      <p>Open the app, click the gear icon and choose <em>Download and install drivers</em>. Then connect the Switch.</p>
+    </div>
+    <div class="card">
+      <h3>macOS</h3>
+      <p>Install Java first. On Apple Silicon Macs, libusb may also be needed (for example via Homebrew).</p>
+    </div>
+    <div class="card">
+      <h3>Linux</h3>
+      <p>Add a udev rule for the Switch so the app works without root, reload the rules and replug.</p>
+    </div>
+  </div>
+
+  <h2>Error and fix table</h2>
+  <table>
+    <tr><th>Problem</th><th>Most likely cause</th><th>Fix</th></tr>
+    <tr><td>Device not detected</td><td>Charge-only cable or missing driver</td><td>Swap to a data cable, install drivers from the gear menu, use a rear USB port</td></tr>
+    <tr><td>App won't open</td><td>Old or missing Java</td><td>Install or update Java 8u60+</td></tr>
+    <tr><td>Transfer stops halfway</td><td>Loose cable or hub</td><td>Use a short cable plugged directly into the PC</td></tr>
+    <tr><td>Network mode finds nothing</td><td>Different network or firewall</td><td>Same Wi-Fi for PC and Switch, allow the app through the firewall</td></tr>
+    <tr><td>Split files fail</td><td>Parts not merged</td><td>Merge them with the built-in split/merge tool first</td></tr>
+  </table>
+
+  <h2>Order of steps that avoids most problems</h2>
+  <div class="card">
+    <p>1. Start the installer on the Switch and choose USB or network mode.<br>
+    2. Connect the cable.<br>
+    3. Open NS USBloader, pick the matching protocol and add your files.<br>
+    4. Press Upload and leave the cable alone until it finishes.</p>
+  </div>
+
+  <div class="note">
+    <strong>Tip:</strong> nearly every NS USBloader problem comes down to the cable, the driver or Java. Check those three before anything else. More detailed fixes are in the <a href="https://nsusbloader.com/">NS USBloader guide</a>.
+  </div>
+
+</div>
+
+<footer>
+  <p>Independent quick reference. NS USBloader is developed by developersu – source code: <a href="https://github.com/developersu/ns-usbloader">github.com/developersu/ns-usbloader</a></p>
+</footer>
+
+</body>
+</html>
